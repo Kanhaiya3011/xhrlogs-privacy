@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — XHR Logs</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0; --code: #f6f8fa; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #30363d; --code: #161b22; --accent: #4493f8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  p, ul, table { margin: 0 0 14px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .meta { color: var(--muted); margin-bottom: 28px; }
+  .summary { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 14px 18px; background: var(--code); }
+  .summary p:last-child { margin-bottom: 0; }
+  code { font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--code); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid var(--line); }
+  th { background: var(--code); }
+  td:first-child { width: 30%; }
+  td, th { overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy — XHR Logs</h1>
+  <p class="meta">Effective date: 9 December 2026 · Applies to version 1.0.1</p>
+
+  <div class="summary">
+    <p><strong>In short:</strong> XHR Logs records the network requests and responses of the websites you switch it on for. It keeps them on your own computer, in the extension's storage and in log files in your Downloads folder. It has no server, sends nothing to its developer or anyone else, and contains no analytics or tracking.</p>
+  </div>
+
+  <h2>What the extension does</h2>
+  <p>XHR Logs is a Chrome extension for developers and testers. When you switch it on for a website, it records every <code>fetch</code>, <code>XMLHttpRequest</code> and <code>sendBeacon</code> call that the site's pages make. It writes each one to a log file and lists it in an on-page "NETWORK" dialog. It does nothing on any website until you switch it on for that site in the extension's popup.</p>
+
+  <h2>Data the extension handles</h2>
+  <p>For each request made by a site you switched it on for, the extension records:</p>
+  <ul>
+    <li>the request: method, URL, request headers and request body;</li>
+    <li>the response: status, response headers and response body (up to 50,000 characters; binary content is recorded only as its type and size);</li>
+    <li>when it was sent, how long it took, the address of the page that sent it, and whether it came from the page or an embedded frame.</li>
+  </ul>
+  <p>Depending on the website, this can include <strong>personal information</strong> that the site itself sends or receives, such as names, e-mail addresses, account details or content you view. The extension does not look for, select or analyse such information. It records the traffic as it is.</p>
+  <p>The extension also stores its own settings: the list of sites you switched it on for, whether the dialog is shown, whether redaction is on, and the dialog's position and size.</p>
+
+  <h2>Secrets are removed by default</h2>
+  <p>With <em>Redact passwords, tokens and auth headers</em> switched on (the default), these are replaced with <code>[redacted]</code> before anything is stored or shown:</p>
+  <ul>
+    <li>request and response fields whose names mean a secret, for example <code>password</code>, <code>pwd</code>, <code>secret</code>, <code>token</code>, <code>apiKey</code>, <code>otp</code>, <code>pin</code>, <code>ssn</code>, <code>passport</code>, <code>sessionId</code>, <code>cardNumber</code>, in JSON bodies, form bodies and URLs;</li>
+    <li>the <code>Authorization</code>, <code>Proxy-Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code>, <code>X-API-Key</code> and similar token headers.</li>
+  </ul>
+  <p>Redaction goes by field names. A secret inside a field with an ordinary name, or in free text, is not removed. Other personal information in requests and responses is kept. If you switch redaction off, everything is recorded as sent.</p>
+
+  <h2>Where the data is kept</h2>
+  <table>
+    <tr><th>Place</th><th>What</th><th>How long</th></tr>
+    <tr><td>Your Downloads folder</td><td>Log files: <code>Downloads/XHRLogs/{site}/logFile_{date}.log</code>. A busy day is split into parts of about 5 MB.</td><td>Until you delete them.</td></tr>
+    <tr><td>Chrome extension storage (<code>chrome.storage.local</code>) on your computer</td><td>The text of each day's log, used to write the files, plus the settings above.</td><td>Log text: about 2 days after the day ends. Settings: until you change them or remove the extension.</td></tr>
+    <tr><td>The open page's memory</td><td>The rows shown in the NETWORK dialog.</td><td>Until you leave or reload the page, or click Clear.</td></tr>
+  </table>
+  <p>The log files are ordinary text files. Anyone or any program with access to your Downloads folder can read them, so treat them as sensitive.</p>
+
+  <h2>What is never done with your data</h2>
+  <ul>
+    <li><strong>Nothing is sent off your computer.</strong> The extension has no server and makes no network requests of its own. The only requests it touches are the website's own, which it passes on unchanged after copying them.</li>
+    <li>No analytics, telemetry, crash reporting, advertising or tracking of any kind.</li>
+    <li>No data is sold, shared with or transferred to third parties.</li>
+    <li>No data is used for any purpose other than showing and saving the log you asked for. In particular, it is not used to decide creditworthiness or for lending.</li>
+    <li>No remotely hosted code is loaded. All code runs from the installed extension package.</li>
+  </ul>
+  <h2>How "nothing is sent" is enforced</h2>
+  <p>Chrome itself blocks the extension from sending data out, through a content security policy in the extension's <code>manifest.json</code>:</p>
+  <p><code>default-src 'self'; script-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'</code></p>
+  <ul>
+    <li><code>connect-src 'none'</code>: no network connection of any kind (<code>fetch</code>, <code>XMLHttpRequest</code>, WebSocket, <code>sendBeacon</code>, server-sent events) to any address.</li>
+    <li><code>default-src 'self'</code>, <code>script-src 'self'</code>, <code>img-src 'self'</code>: code, styles and images load only from inside the extension package, so nothing is fetched from the internet and no data can leave as an image request.</li>
+    <li><code>form-action 'none'</code>, <code>object-src 'none'</code>: no form posts and no plugins.</li>
+  </ul>
+  <p>The policy covers the extension's own pages: the background service worker, which collects the log and writes the files, the popup, and the offscreen page. Chrome enforces it whatever the extension's code does.</p>
+  <p>It cannot cover the two scripts that run on the websites you log, and the extension's code is what keeps them from sending anything:</p>
+  <ul>
+    <li>The <strong>recorder</strong> (<code>page-hook.js</code>) runs inside the website as part of the page, so the website's own rules apply to it. It passes the site's own requests through unchanged and never starts a request itself. Any request it made would show in the page's DevTools Network tab, credited to <code>page-hook.js</code>.</li>
+    <li>The <strong>dialog script</strong> (<code>bridge.js</code>) can only hand data to the extension's background service worker, which the policy covers.</li>
+  </ul>
+  <p>To check for yourself: on <code>chrome://extensions</code>, open the extension's <em>service worker</em> and keep its Network tab open while you log a site. It stays empty.</p>
+
+  <p>The use of information received by this extension complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>Why each permission is needed</h2>
+  <table>
+    <tr><th>Permission</th><th>Used for</th></tr>
+    <tr><td>Access to websites (<code>&lt;all_urls&gt;</code>)</td><td>To run the recorder on whichever site you choose to switch it on for. It runs only on those sites.</td></tr>
+    <tr><td><code>scripting</code></td><td>To start and stop the recorder on the sites you switch on and off.</td></tr>
+    <tr><td><code>tabs</code></td><td>To read the current tab's address, so the popup knows which site you are on and logs are filed by site.</td></tr>
+    <tr><td><code>downloads</code></td><td>To save the log files into your Downloads folder.</td></tr>
+    <tr><td><code>offscreen</code></td><td>To turn the log text into a file in memory before it is saved.</td></tr>
+    <tr><td><code>storage</code>, <code>unlimitedStorage</code></td><td>To keep your settings and each day's log text on your computer.</td></tr>
+    <tr><td><code>alarms</code></td><td>To save any unsaved log entries once a minute.</td></tr>
+  </table>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li><strong>Stop recording a site:</strong> untick it in the popup, or click <em>Turn off</em> in the popup's list of sites.</li>
+    <li><strong>Delete today's log for a site:</strong> click <em>Clear today's log</em> in the popup.</li>
+    <li><strong>Delete saved log files:</strong> delete the <code>Downloads/XHRLogs</code> folder.</li>
+    <li><strong>Delete everything else:</strong> removing the extension deletes its storage. Log files in Downloads are not deleted with it.</li>
+  </ul>
+
+  <h2>Websites you record</h2>
+  <p>You are responsible for using XHR Logs only on websites and accounts you are allowed to record. Make sure you handle the resulting log files in line with any obligations you have to other people whose data appears in them.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If the extension's handling of data changes, this page will be updated and its effective date changed before the new version is released.</p>
+
+  <h2>Contact</h2>
+  <p>For questions about this policy, contact the developer through the extension's Chrome Web Store listing.</p>
+
+  <footer>XHR Logs · Privacy Policy</footer>
+</main>
+</body>
+</html>
