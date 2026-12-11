@@ -32,14 +32,14 @@
 <body>
 <main>
   <h1>Privacy Policy — XHR Logs</h1>
-  <p class="meta">Effective date: 9 December 2026 · Applies to version 1.0.2</p>
+  <p class="meta">Effective date: 11 December 2026 · Applies to version 1.1.0</p>
 
   <div class="summary">
     <p><strong>In short:</strong> XHR Logs records the network requests and responses of the websites you switch it on for. It keeps them on your own computer, in the extension's storage and in log files in your Downloads folder. It has no server, sends nothing to its developer or anyone else, and contains no analytics or tracking.</p>
   </div>
 
   <h2>What the extension does</h2>
-  <p>XHR Logs is a Chrome extension for developers and testers. When you switch it on for a website, it records every <code>fetch</code>, <code>XMLHttpRequest</code> and <code>sendBeacon</code> call that the site's pages make. It writes each one to a log file and lists it in an on-page "NETWORK" dialog. It does nothing on any website until you switch it on for that site in the extension's popup.</p>
+  <p>XHR Logs is a Chrome extension for developers and testers. When you switch it on for a website, it records every <code>fetch</code>, <code>XMLHttpRequest</code> and <code>sendBeacon</code> call that the site's pages make. It lists each one in an on-page "NETWORK" dialog and writes to a log file the ones you tick there (or, if you choose, every one). It does nothing on any website until you switch it on for that site in the extension's popup.</p>
 
   <h2>Data the extension handles</h2>
   <p>For each request made by a site you switched it on for, the extension records:</p>
@@ -49,22 +49,23 @@
     <li>when it was sent, how long it took, the address of the page that sent it, and whether it came from the page or an embedded frame.</li>
   </ul>
   <p>Depending on the website, this can include <strong>personal information</strong> that the site itself sends or receives, such as names, e-mail addresses, account details or content you view. The extension does not look for, select or analyse such information. It records the traffic as it is.</p>
-  <p>The extension also stores its own settings: the list of sites you switched it on for, whether the dialog is shown, whether redaction is on, and the dialog's position and size.</p>
+  <p>The extension also stores its own settings: the list of sites you switched it on for, whether the dialog is shown, whether only ticked requests are saved, whether redaction is on, and the dialog's position and size.</p>
 
   <h2>Secrets are removed by default</h2>
-  <p>With <em>Redact passwords, tokens and auth headers</em> switched on (the default), these are replaced with <code>[redacted]</code> before anything is stored or shown:</p>
+  <p>With <em>Redact passwords, tokens and auth headers</em> switched on (the default), these are replaced with <code>[redacted]</code> in the log file and in the dialog's request details:</p>
   <ul>
     <li>request and response fields whose names mean a secret, for example <code>password</code>, <code>pwd</code>, <code>secret</code>, <code>token</code>, <code>apiKey</code>, <code>otp</code>, <code>pin</code>, <code>ssn</code>, <code>passport</code>, <code>sessionId</code>, <code>cardNumber</code>, in JSON bodies, form bodies and URLs;</li>
     <li>the <code>Authorization</code>, <code>Proxy-Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code>, <code>X-API-Key</code> and similar token headers.</li>
   </ul>
   <p>Redaction goes by field names. A secret inside a field with an ordinary name, or in free text, is not removed. Other personal information in requests and responses is kept. If you switch redaction off, everything is recorded as sent.</p>
+  <p>So that you can copy a token when you need it, the dialog has a <em>Credentials</em> section for each request. It lists the original values of what redaction blanks. These values are kept only in the open page's memory, inside the dialog, and are put on screen only while you have that section open. They are never written to the log file or to extension storage while redaction is on. They come from requests the page itself made, and the dialog is in a closed shadow DOM that the page's scripts cannot reach.</p>
 
   <h2>Where the data is kept</h2>
   <table>
     <tr><th>Place</th><th>What</th><th>How long</th></tr>
     <tr><td>Your Downloads folder</td><td>Log files: <code>Downloads/XHRLogs/{site}/logFile_{date}.log</code>. A busy day is split into parts of about 5 MB.</td><td>Until you delete them.</td></tr>
     <tr><td>Chrome extension storage (<code>chrome.storage.local</code>) on your computer</td><td>The text of each day's log, used to write the files, plus the settings above.</td><td>Log text: about 2 days after the day ends. Settings: until you change them or remove the extension.</td></tr>
-    <tr><td>The open page's memory</td><td>The rows shown in the NETWORK dialog.</td><td>Until you leave or reload the page, or click Clear.</td></tr>
+    <tr><td>The open page's memory</td><td>The rows shown in the NETWORK dialog, and each row's credentials for its Credentials section.</td><td>Until you leave or reload the page, or click Clear.</td></tr>
   </table>
   <p>The log files are ordinary text files. Anyone or any program with access to your Downloads folder can read them, so treat them as sensitive.</p>
 
